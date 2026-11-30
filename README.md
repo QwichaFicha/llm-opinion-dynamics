@@ -6,6 +6,23 @@
 
 **Короткий вариант по образцу: [исходник для Overleaf и pdfLaTeX](reports/concordia_short_report.tex).** Один файл, без внешних изображений.
 
+## Активные модели: Luna и Sol
+
+**Основные эксперименты и расширение числа агентов - Luna (`gpt-6-luna`). Контрольные замеры - Sol (`gpt-6.2-sol`).** Bonsai выведена из регулярного пула; Astra оставлена в архивных сравнениях. Прежние данные и ручные маршруты воспроизведения сохранены.
+
+Выбор задаётся в [src/model_pool.py](src/model_pool.py). Новый единый запуск не подменяет выбранную модель другим маршрутом:
+
+```powershell
+# Основной шестиагентный сценарий на Luna:
+.\.venv\Scripts\python.exe scripts/run_experiment.py --role main --scenario discussion --output artifacts/runs/luna_next_experiment
+# Восемь контрольных состояний на Sol:
+.\.venv\Scripts\python.exe scripts/run_experiment.py --role control --output artifacts/runs/sol_next_control
+```
+
+Sol подключена через существующий вход Codex: контроль завершён, цена и источник верны в 8/8, неизвестных ссылок нет. Это проверка подключения и полей, не общий рейтинг качества. Проходят 74 теста. [Подробности и ограничения](docs/MODEL_POLICY.txt), [результат контроля](artifacts/runs/sol_control_panel_2026-11-30_v1/summary.json).
+
+В Standard ставки за токены Sol вчетверо ниже Astra по [официальному тарифу](https://learn.chatgpt.com/docs/pricing). Расход встроенного лимита подписки рассчитывается отдельно.
+
 ## Повторы, цена и первый осведомлённый, 30.11.2026
 
 **[Сравнение двух цен рядом](demo/transfer_robustness.html)** · **[Короткий отчёт](reports/transfer_robustness_report.pdf)** · **[Исходник pdfLaTeX](reports/transfer_robustness_report.tex)** · **[Методика](docs/TRANSFER_ROBUSTNESS_2026-11-30.txt)**.
