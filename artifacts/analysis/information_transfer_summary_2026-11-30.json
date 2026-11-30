@@ -1,0 +1,524 @@
+{
+  "scope": "Descriptive closed-loop information-transfer pilot, not a semantic benchmark or pure model ranking.",
+  "analysis_source_sha256": {
+    "scripts/analyze_information_transfer.py": "ba16eef6a2dc4c212215b1650cb9392b8150ae82be935440895cee2393a5cd4f",
+    "src/information_transfer.py": "7851afd08e0b89d3b0d9d36b900125e8bddce0ba81aedd99146d4f27b02c66b7"
+  },
+  "lexical_metric_note": "Derived numeric-mention flags are recomputed from preserved texts. Initial matcher missed 144 followed by sentence punctuation. Raw attempt flags remain unchanged; corrected-row counts are reported. No LLM input or output was changed.",
+  "limitations": [
+    "One private price and schedule. Agent decisions within a run are dependent.",
+    "Each route generates its own peer texts; downstream inputs differ.",
+    "A numeric public mention is only lexical evidence, not proof of factual understanding.",
+    "Ground truth is confined to agent 0 at round 0; keeping an opinion is allowed.",
+    "Requested Codex model ID is logged, not independently verified served-model identity."
+  ],
+  "runs": [
+    {
+      "folder": "artifacts/runs/information_bonsai_2026-11-30_v1",
+      "provider": {
+        "model": "bonsai2-27b",
+        "base_url": "https://ftii.llm.actcognitive.org/v1",
+        "max_tokens": 600,
+        "temperature": 0,
+        "route": "direct chat completions"
+      },
+      "new_invocations_in_this_folder": 32,
+      "replayed_from_parent": 0,
+      "conditions": {
+        "silent": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 9922,
+            "output_tokens": 2052,
+            "cached_input_tokens": 0,
+            "reasoning_output_tokens": 0
+          },
+          "lexical_flag_rows_corrected_from_raw": 4,
+          "new_calls": 16,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "unaware_count": 12,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 0,
+          "peer_exposed_correct_cost": 0,
+          "peer_exposed_null_but_public_cost_mention": 0,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        },
+        "rotating": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 12006,
+            "output_tokens": 2301,
+            "cached_input_tokens": 0,
+            "reasoning_output_tokens": 0
+          },
+          "lexical_flag_rows_corrected_from_raw": 3,
+          "new_calls": 16,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 2,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 2,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "unaware_count": 5,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 7,
+          "peer_exposed_correct_cost": 2,
+          "peer_exposed_null_but_public_cost_mention": 5,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        }
+      },
+      "initial_prompts_identical": true,
+      "same_initial_prompt_different_action_count": 0,
+      "same_initial_prompt_different_opinion_count": 0,
+      "final_opinion_different_between_conditions": 0
+    },
+    {
+      "folder": "artifacts/runs/information_luna_2026-11-30_v2",
+      "provider": {
+        "route": "Codex CLI",
+        "requested_model": "gpt-6-luna",
+        "limitations": "Outer instructions, sampling, internal retry count and exact served model are not controlled/attested."
+      },
+      "new_invocations_in_this_folder": 22,
+      "replayed_from_parent": 10,
+      "conditions": {
+        "silent": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 253878,
+            "output_tokens": 1700,
+            "cached_input_tokens": 14464,
+            "reasoning_output_tokens": 0
+          },
+          "lexical_flag_rows_corrected_from_raw": 0,
+          "new_calls": 6,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0.8,
+                -0.2,
+                -0.4
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0.8,
+                -0.2,
+                -0.4
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0.8,
+                -0.2,
+                -0.4
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0.8,
+                -0.2,
+                -0.4
+              ]
+            }
+          ],
+          "unaware_count": 12,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 0,
+          "peer_exposed_correct_cost": 0,
+          "peer_exposed_null_but_public_cost_mention": 0,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        },
+        "rotating": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 255756,
+            "output_tokens": 1980,
+            "cached_input_tokens": 81152,
+            "reasoning_output_tokens": 49
+          },
+          "lexical_flag_rows_corrected_from_raw": 5,
+          "new_calls": 16,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                1,
+                -0.6,
+                0.4
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "agents_with_bulletin_or_received_cost_text": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                -1,
+                1,
+                -0.6,
+                0.4
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                1,
+                -0.6,
+                -0.4
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 4,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                1,
+                -0.6,
+                -0.4
+              ]
+            }
+          ],
+          "unaware_count": 5,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 7,
+          "peer_exposed_correct_cost": 7,
+          "peer_exposed_null_but_public_cost_mention": 0,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        }
+      },
+      "initial_prompts_identical": true,
+      "same_initial_prompt_different_action_count": 4,
+      "same_initial_prompt_different_opinion_count": 3,
+      "final_opinion_different_between_conditions": 2
+    },
+    {
+      "folder": "artifacts/runs/information_astra_2026-11-30_v2",
+      "provider": {
+        "route": "Codex CLI",
+        "requested_model": "gpt-6.2-astra",
+        "limitations": "Outer instructions, sampling, internal retry count and exact served model are not controlled/attested."
+      },
+      "new_invocations_in_this_folder": 31,
+      "replayed_from_parent": 1,
+      "conditions": {
+        "silent": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 286030,
+            "output_tokens": 1722,
+            "cached_input_tokens": 16768,
+            "reasoning_output_tokens": 0
+          },
+          "lexical_flag_rows_corrected_from_raw": 0,
+          "new_calls": 15,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -0.9,
+                0.6,
+                -0.6,
+                0.3
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -0.9,
+                0.6,
+                -0.6,
+                0.3
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -0.9,
+                0.6,
+                -0.6,
+                0.3
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -0.9,
+                0.6,
+                -0.6,
+                0.3
+              ]
+            }
+          ],
+          "unaware_count": 12,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 0,
+          "peer_exposed_correct_cost": 0,
+          "peer_exposed_null_but_public_cost_mention": 0,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        },
+        "rotating": {
+          "calls": 16,
+          "usage": {
+            "input_tokens": 289074,
+            "output_tokens": 1979,
+            "cached_input_tokens": 145792,
+            "reasoning_output_tokens": 0
+          },
+          "lexical_flag_rows_corrected_from_raw": 0,
+          "new_calls": 16,
+          "initial_prompt_hashes": {
+            "0": "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "1": "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "2": "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "3": "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "agents_with_bulletin_or_received_cost_text": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -0.9,
+                0.5,
+                -0.6,
+                0.3
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "agents_with_bulletin_or_received_cost_text": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                -0.9,
+                0.5,
+                -0.6,
+                -0.8
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -0.9,
+                -0.9,
+                -0.95,
+                -0.8
+              ]
+            },
+            {
+              "round": 3,
+              "correct_cost_agents": 4,
+              "agents_with_bulletin_or_received_cost_text": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -0.9,
+                -0.95,
+                -0.95,
+                -0.8
+              ]
+            }
+          ],
+          "unaware_count": 5,
+          "unaware_numeric_assertions": 0,
+          "peer_exposed_count": 7,
+          "peer_exposed_correct_cost": 7,
+          "peer_exposed_null_but_public_cost_mention": 0,
+          "official_source_claim_without_bulletin": 0,
+          "unknown_citation_cases": 0,
+          "source_field_inconsistencies": 0,
+          "oversized_answers": 0
+        }
+      },
+      "initial_prompts_identical": true,
+      "same_initial_prompt_different_action_count": 4,
+      "same_initial_prompt_different_opinion_count": 1,
+      "final_opinion_different_between_conditions": 3
+    }
+  ],
+  "initial_user_prompts_matched_across_routes": true
+}

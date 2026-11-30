@@ -7,7 +7,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const discussion=process.argv[3]==='discussion';
 const review=process.argv[3]==='review';
 const peerControls=process.argv[3]==='peer-controls';
-const qa=path.join(root,'reports','qa',peerControls?'peer-controls':review?'argument-review':discussion?'discussion':'demo');await fs.mkdir(qa,{recursive:true});
+const information=process.argv[3]==='information';
+const qa=path.join(root,'reports','qa',information?'information':peerControls?'peer-controls':review?'argument-review':discussion?'discussion':'demo');await fs.mkdir(qa,{recursive:true});
 if(typeof WebSocket!=='function')throw Error('Node 22+ with built-in WebSocket is required');
 const profile=await fs.mkdtemp(path.join(qa,'cdp-profile-'));
 const chrome=spawn(process.argv[2],[ '--headless=new','--disable-gpu','--disable-background-networking',
@@ -37,11 +38,34 @@ try{
  for(const [label,width,height,mobile] of [['desktop',1280,1400,false],['mobile',420,1900,true]]){
   if(review){await fs.mkdir(path.join(qa,label),{recursive:true});await command('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:path.join(qa,label)});}
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-  const page=review?path.resolve(root,process.argv[4]):path.join(root,'demo',peerControls?'peer_controls.html':discussion?'discussion.html':'replay.html');
+  const page=review?path.resolve(root,process.argv[4]):path.join(root,'demo',information?'information_transfer.html':peerControls?'peer_controls.html':discussion?'discussion.html':'replay.html');
   await command('Page.navigate',{url:pathToFileURL(page).href});
-  let ready=false;for(let i=0;i<100;i++){if(await evaluate((discussion||review||peerControls)?"Boolean(document.getElementById('message')?.textContent)":"document.documentElement.dataset.case==='combined_11'")){ready=true;break;}await sleep(50);}
+  let ready=false;for(let i=0;i<100;i++){if(await evaluate(information?"document.querySelectorAll('#cards article').length===4":(discussion||review||peerControls)?"Boolean(document.getElementById('message')?.textContent)":"document.documentElement.dataset.case==='combined_11'")){ready=true;break;}await sleep(50);}
   if(!ready)throw Error('Replay did not render');
-  const result=peerControls?await evaluate(`(()=>{
+  const result=information?await evaluate(`(()=>{
+   const d=document,checks=[],ok=(name,v)=>{checks.push({name,passed:Boolean(v)});if(!v)throw Error(name);};
+   const change=(id,value)=>{d.getElementById(id).value=String(value);d.getElementById(id).dispatchEvent(new Event('change'));};
+   ok('exact viewport',innerWidth===${width});ok('three routes',DATA.runs.length===3);
+   ok('96 recorded actions',DATA.runs.every(r=>Object.values(r.conditions).every(c=>c.rows.length===16)));
+   let all=true,noPeer=true,overflow=false;
+   for(let i=0;i<3;i++)for(const name of ['silent','rotating'])for(let t=0;t<4;t++){
+    change('route',i);change('condition',name);change('round',t);
+    const raw=DATA.runs[i].conditions[name],expected=raw.rows.filter(r=>r.round===t),cards=[...d.querySelectorAll('#cards article')];
+    all=all&&cards.length===4&&cards.every((c,j)=>c.textContent.includes(expected[j].action.message));
+    noPeer=noPeer&&(name!=='silent'||expected.every(r=>r.received.every(x=>x.kind!=='peer')));
+    overflow=overflow||d.documentElement.scrollWidth>innerWidth;
+   }
+   ok('all route condition round selections show exact recorded text',all);ok('silent control has no peer input',noPeer);
+   ok('no horizontal overflow in any selection',!overflow);
+   change('route',0);change('condition','rotating');change('round',3);
+   ok('Bonsai two numeric reports',d.getElementById('reported').textContent==='2/4');
+   ok('Bonsai all public mentions',d.getElementById('mentioned').textContent==='4/4');
+   ok('unknown value retained',d.querySelectorAll('#cards article')[1].textContent.includes('null'));
+   change('round',0);ok('initial price confined to holder',d.getElementById('reported').textContent==='1/4');
+   ok('no connections allowed',d.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'"));
+   change('route',2);change('round',3);
+   return {checks,viewport:innerWidth,overflow:d.documentElement.scrollWidth>innerWidth};
+  })()`):peerControls?await evaluate(`(()=>{
    const d=document,checks=[],ok=(name,v)=>{checks.push({name,passed:Boolean(v)});if(!v)throw Error(name);};
    const change=(id,value)=>{d.getElementById(id).value=String(value);d.getElementById(id).dispatchEvent(new Event('change'));};
    ok('exact viewport',innerWidth===${width});ok('two model routes',Object.keys(PEER.models).length===2);

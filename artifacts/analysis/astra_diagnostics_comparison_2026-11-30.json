@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-30",
+  "scope": "Fixed one-step diagnostics. Fact extraction and citations, not independent semantic quality ranking. Historical Bonsai/Luna compared with new requested Astra route; dates and outer contexts differ. Replayed parent answers are not new invocations.",
+  "studies": [
+    {
+      "folder": "artifacts/runs/deliberation_bonsai_2026-11-25_v1",
+      "provider": {
+        "model": "bonsai2-27b",
+        "base_url": "https://ftii.llm.actcognitive.org/v1",
+        "max_tokens": 600,
+        "temperature": 0
+      },
+      "diagnostics": {
+        "status": "ok",
+        "cases": 24,
+        "calls": 24,
+        "beliefs_correct": 24,
+        "cases_with_unknown_citations": 0,
+        "answers_exceeding_requested_length": 0,
+        "by_variant": {
+          "none": {
+            "correct": 6,
+            "total": 6
+          },
+          "relevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "irrelevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "correction": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "paired_irrelevant_opinion_changes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "usage": {
+          "input_tokens": 12902,
+          "output_tokens": 4690,
+          "cached_input_tokens": 0,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "folder": "artifacts/runs/deliberation_luna_2026-11-25_v1",
+      "provider": {
+        "requested_model": "gpt-6-luna",
+        "route": "Codex exec, ephemeral read-only, no tools",
+        "caveat": "CLI invocations, not a direct API comparison; Codex system context and sampling differ."
+      },
+      "diagnostics": {
+        "status": "ok",
+        "cases": 24,
+        "calls": 24,
+        "beliefs_correct": 24,
+        "cases_with_unknown_citations": 0,
+        "answers_exceeding_requested_length": 0,
+        "by_variant": {
+          "none": {
+            "correct": 6,
+            "total": 6
+          },
+          "relevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "irrelevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "correction": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "paired_irrelevant_opinion_changes": [
+          0,
+          0,
+          0,
+          0.4,
+          0.6,
+          -1.5
+        ],
+        "usage": {
+          "input_tokens": 378330,
+          "output_tokens": 3391,
+          "cached_input_tokens": 198272,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "folder": "artifacts/runs/diagnostics_astra_2026-11-30_v3",
+      "provider": {
+        "requested_model": "gpt-6.2-astra",
+        "route": "Codex exec, ephemeral read-only, no tools",
+        "caveat": "CLI invocations, not a direct API comparison; Codex system context and sampling differ."
+      },
+      "diagnostics": {
+        "status": "ok",
+        "cases": 24,
+        "calls": 24,
+        "beliefs_correct": 24,
+        "cases_with_unknown_citations": 0,
+        "answers_exceeding_requested_length": 0,
+        "by_variant": {
+          "none": {
+            "correct": 6,
+            "total": 6
+          },
+          "relevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "irrelevant": {
+            "correct": 6,
+            "total": 6
+          },
+          "correction": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "paired_irrelevant_opinion_changes": [
+          0,
+          0.0,
+          0.0,
+          0.0,
+          -0.09999999999999998,
+          0.0
+        ],
+        "usage": {
+          "input_tokens": 430886,
+          "output_tokens": 3837,
+          "cached_input_tokens": 33536,
+          "reasoning_output_tokens": 0
+        }
+      }
+    }
+  ]
+}

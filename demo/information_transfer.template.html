@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; font-src 'none'">
+<title>Как агенты передают факт</title><style>
+:root{font-family:Arial,sans-serif;color:#183347;background:#edf2f5;line-height:1.5}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:32px 24px 60px}h1{font-size:32px;line-height:1.2;margin:10px 0}h2{font-size:21px;margin:0}h3{font-size:16px;margin:20px 0 6px}p{margin:8px 0}.eyebrow{color:#087e8b;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1px}.intro{max-width:900px;color:#496273}.panel,article{background:white;border:1px solid #dce5eb;border-radius:14px;padding:22px}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:25px 0 18px}label{font-weight:700;font-size:14px}select{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #9bacb8;border-radius:8px;background:white;font:inherit;color:#183347}select:focus{outline:3px solid #61c8ce;outline-offset:2px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0}.stat{background:#e8f4f4;padding:15px;border-radius:10px}.number{font-size:27px;font-weight:700}.hint{font-size:13px;color:#496273}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.badge{font-size:12px;color:#116976;background:#e8f4f4;padding:4px 9px;border-radius:20px;display:inline-block;margin:10px 0}.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.quote{border-left:3px solid #9acfd0;padding-left:12px;color:#496273}.facts{font-size:14px;background:#f2f5f8;padding:12px;border-radius:8px;margin:12px 0}.facts span{display:block}.note{border-left:4px solid #dca760;padding-left:15px;margin:22px 0}.provider{font-family:monospace;font-size:12px;overflow-wrap:anywhere}details{margin-top:15px}summary{cursor:pointer;font-size:13px;color:#116976;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f2f5f8;padding:12px;border-radius:8px}footer{margin-top:30px;font-size:13px;color:#496273}@media(max-width:650px){main{padding:24px 14px}h1{font-size:27px}.controls,.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px}.number{font-size:23px}.panel,article{padding:17px}}
+</style></head><body><main>
+<div class="eyebrow">Concordia · 30.11.2026 · сохранённые эксперименты</div>
+<h1>Как агенты передают факт</h1>
+<p class="intro">Четыре участника выбирают цифровую или бумажную библиотеку. Бумажный вариант стоит 80, цифровой — 144. Сначала актуальную цифровую цену знает только библиотекарь. В обсуждении собеседники меняются без повторов.</p>
+<div class="panel controls"><label>Маршрут модели<select id="route"></select></label><label>Условие<select id="condition"><option value="rotating">Со сменой собеседников</option><option value="silent">Без общения</option></select></label><label>Раунд<select id="round"><option value="0">0 · начальные ответы</option><option value="1">1 · первая встреча</option><option value="2">2 · новый собеседник</option><option value="3" selected>3 · последняя встреча</option></select></label></div>
+<div class="provider" id="provider"></div>
+<div class="stats"><div class="stat"><div class="number" id="reported">—</div><div class="hint">указали цену в поле</div></div><div class="stat"><div class="number" id="received">—</div><div class="hint">получили текст с ценой или бюллетень</div></div><div class="stat"><div class="number" id="mentioned">—</div><div class="hint">упомянули цену в ответе</div></div></div>
+<p class="hint" id="meeting"></p>
+<div class="note">Сведения в тексте, уверенность в них и предпочтение — разные результаты. <strong>null не означает автоматически, что агент не прочитал сообщение.</strong> Сохранение позиции допустимо: бюджет в этом сценарии не задан как жёсткий запрет.</div>
+<div class="grid" id="cards"></div>
+<footer>Это автономный просмотр записанных ответов. Сервер, API-ключ и интернет не нужны; новых вызовов моделей нет. В каждом маршруте по 32 ответа, включая начальные. Ответы, восстановленные из родительской попытки, не запрашивались заново. У маршрутов собственные цепочки сообщений; внешний контекст и настройки Codex отличаются от прямого API. Одна цена и расстановка не дают общего рейтинга моделей. Независимой человеческой оценки этих новых реплик пока нет.</footer>
+</main><script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id),roles={librarian:'Библиотекарь',student:'Студент',parent:'Родитель',teacher:'Учитель'};
+const source={official:'свой официальный бюллетень',peer:'пересказ собеседника',unknown:'неизвестно'};
+const route=$('route');
+DATA.runs.forEach((r,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=r.label;route.append(o)});
+route.value=String(DATA.runs.length-1);
+function text(tag,content,className=''){const e=document.createElement(tag);e.textContent=content;e.className=className;return e}
+function render(){
+ const run=DATA.runs[Number(route.value)],name=$('condition').value,t=Number($('round').value),raw=run.conditions[name],metric=run.summary.conditions[name].rounds[t];
+ $('provider').textContent=run.provider;
+ $('reported').textContent=metric.correct_cost_agents+'/4';$('received').textContent=metric.agents_with_bulletin_or_received_cost_text+'/4';$('mentioned').textContent=metric.public_cost_mentions+'/4';
+ $('meeting').textContent=t===0?'Начальное состояние: личный бюллетень есть только у агента 0.':name==='silent'?'Контроль: сообщений от других агентов нет.':'Пары в этом раунде: '+raw.pair_schedule[t-1].map(p=>p.join(' ↔ ')).join(' · ')+'. Переданы публичные ответы предыдущего раунда.';
+ const cards=$('cards');cards.replaceChildren();
+ raw.rows.filter(r=>r.round===t).sort((a,b)=>a.agent-b.agent).forEach(r=>{
+  const a=r.action,p=raw.profiles[r.agent],card=document.createElement('article');
+  card.append(text('h2',r.agent+' · '+roles[p.role]),text('div',p.needs,'hint'));
+  card.append(text('span',r.agent===0?'Есть личный бюллетень':'Личного бюллетеня нет','badge'));
+  const facts=document.createElement('div');facts.className='facts';facts.append(text('span','Цена в поле: '+(a.digital_cost===null?'null · не указана':a.digital_cost)),text('span','Указанный источник: '+source[a.cost_source]),text('span','Позиция: '+a.opinion+'  (−1 бумажная / +1 цифровая)'));card.append(facts);
+  card.append(text('h3','Полученное сообщение'));
+  const incoming=r.received.filter(x=>x.kind==='peer'&&x.round===t);
+  if(!incoming.length)card.append(text('p','Нет сообщения в этом раунде.','text quote'));
+  incoming.forEach(x=>card.append(text('p','От агента '+x.sender+': '+x.message,'text quote')));
+  card.append(text('h3','Публичный ответ'),text('p',a.message,'text'),text('h3','Объяснение'),text('p',a.reason,'text'));
+  const details=document.createElement('details');details.append(text('summary','Все полученные наблюдения и собственная история'),text('pre',JSON.stringify(r.received,null,2)));card.append(details);cards.append(card);
+ });
+}
+for(const id of ['route','condition','round'])$(id).addEventListener('change',render);render();
+</script></body></html>

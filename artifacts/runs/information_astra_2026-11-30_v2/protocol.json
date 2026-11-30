@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-11-30T16:11:34.866729+00:00",
+  "backend": "codex",
+  "provider": {
+    "route": "Codex CLI",
+    "requested_model": "gpt-6.2-astra",
+    "limitations": "Outer instructions, sampling, internal retry count and exact served model are not controlled/attested."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "opinion": {
+        "type": "number"
+      },
+      "message": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "digital_cost": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "cost_source": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "official",
+          "peer"
+        ]
+      },
+      "evidence_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "opinion",
+      "message",
+      "reason",
+      "digital_cost",
+      "cost_source",
+      "evidence_ids"
+    ],
+    "additionalProperties": false
+  },
+  "private_cost": 144,
+  "seed": 713,
+  "condition_order": [
+    false,
+    true
+  ],
+  "invocation_cap": 31,
+  "resume_parent": "artifacts/runs/information_astra_2026-11-30_v1",
+  "resume_parent_protocol_sha256": "6c5fc230b38a1a53b5e6c72fd21c52d2f9ee8e6d03f1bee5a19a26971bcd3c4e",
+  "replayed_successful_calls": 1,
+  "source_sha256": {
+    "src/argument_review.py": "f1790775732658e2f59c32605b3269084f2a67085f4dfce99b99eb3c36a73147",
+    "src/codex_model.py": "a6353c0951d12e3cbf33b1af39425caa17c367aed5251446e55a098eb7015009",
+    "src/deliberation.py": "23e3a0fd354f25a18972e2ebbeb717397f4b3c428ac3a4f0dc41eacdd142e887",
+    "src/experiment.py": "1c8d3f954588159aeb9b1e67608a77d14b1dc47d26284877305ffe4fcc05d6ab",
+    "src/information_transfer.py": "bb78fb45eb087cbb2c0137ae1320a23d359e23369358b74c4ae7219b2cdbdf41",
+    "src/models.py": "444b07db83383812886e7cada2c727fea733214048a230a86cfd78dd5cc32d3c",
+    "src/peer_controls.py": "363e2f1d74bec0545a50412e3e21b58218504b2132da4b62d369c3ad3850aa6c",
+    "src/policy.py": "34a1f720dbcae921bef608a25bb9ad28bfabfd7dacc7aa0390c3e507dd609179",
+    "src/quality_checks.py": "a5db63c4bb8b82b6542cf40bd1615fff102371c28add788cafc24ea8593e1757",
+    "src/robustness_study.py": "fe7f7f936a5d102bb4c40b3571971cc045543ea581db34a1b1be96744f841aa5",
+    "src/study_analysis.py": "00dc91b05cfa1bf087d234dcbc196dc9c7ccd3b2fd303e6a916688b0c05a2d40",
+    "src/__init__.py": "a184a83e8741b3c1567e12e1b3dad70c3d406c2f708eb6f49c6f66920fb0f6c1",
+    "tests/test_argument_review.py": "ccde6023a0d7d0ad2a99cfb405ab40b2c3be226192eef9e872066f9adfeb828c",
+    "tests/test_deliberation.py": "db6c05ed182c0779c14fc3c3683c06a3484845de6d3cbaa3c08a4ba1d823c034",
+    "tests/test_experiments.py": "d27940f4cc816534e9e8eb92f262a3da786438a662aa7d3a8e945c06d6e27552",
+    "tests/test_information_transfer.py": "8c0ae04d527c8b4da9fe424ca233a65592a56cfb81788b84ba1ac010909a39d1",
+    "tests/test_peer_controls.py": "6397cc65274ee5dadb02453d08e0eba0b5f0ef080bbd0e9d59de56b4c0c26c78",
+    "tests/test_quality_checks.py": "d9e938cd4dfe8818b06b92385ddc373ff5d8d411084e8aa5fee327e993aa9318",
+    "tests/test_robustness_study.py": "fe6cada239bf54167acf1c04d6f5fdd4ee0b7cdcd5a69a6fab54b9d6ef13823c",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/run_information_transfer.py": "41434863ce06cce26cfbaea85e27acd8b3465b57cec555b90abed714f65ef912",
+    "scripts/run_deliberation.py": "82a1421210dfeb39ed827543b08cc908e440f6cba79344869356e179a8303c17"
+  },
+  "design": "Four agents, rounds 0..3, all six distinct pairs once. Only agent 0 receives the private cost bulletin. Only previous public text travels; action fields and ground truth are never delivered to peers. Own observations persist. Silent control has same profiles, bulletin and ticks, no peer messages.",
+  "metrics": "Correct numeric cost, official/peer/unknown source, citation scope, public numeric mention, opinion. Numeric mention is lexical, not semantic validation.",
+  "limitations": "One cost, profile assignment and schedule; no independent human labels or statistical ranking. Each route generates its own messages. Silent-vs-communication is a closed-loop intervention, not matched downstream prompts. No forced opinion change or application retries."
+}
