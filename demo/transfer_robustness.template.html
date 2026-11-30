@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; font-src 'none'">
+<title>Устойчивость реакции на цену</title><style>
+:root{font-family:Arial,sans-serif;color:#173246;background:#edf2f5;line-height:1.5}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:30px 24px 60px}h1{font-size:32px;line-height:1.2;margin:12px 0}h2{font-size:22px;margin:0}h3{font-size:16px;margin:20px 0 6px}p{margin:8px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;color:#087e8b;text-transform:uppercase}.intro,.hint{color:#4a6273}.hint{font-size:13px}.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:25px 0 18px;background:white;padding:20px;border-radius:14px;border:1px solid #dce5eb}label{font-size:13px;font-weight:700}select{font:inherit;color:inherit;display:block;width:100%;padding:11px;margin-top:7px;border-radius:8px;border:1px solid #96aab8;background:white}select:focus{outline:3px solid #70c7ce;outline-offset:2px}.profile,.note{padding:17px 20px;background:white;border-radius:10px;margin:15px 0}.note{border-left:4px solid #d5a054;background:#fffaf2}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}article{border:1px solid #dce5eb;border-top:5px solid #16828d;border-radius:12px;background:white;padding:23px}article.expensive{border-top-color:#b97c30}.price{font-size:12px;color:#4a6273;text-transform:uppercase;letter-spacing:1px}.facts{padding:13px;background:#f1f5f8;border-radius:8px;font-size:14px;margin:15px 0}.facts span{display:block}.text{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.quote{border-left:3px solid #a7cfd1;padding-left:12px;color:#4a6273}.delta{font-size:24px;font-weight:700;margin-top:10px}details{margin-top:16px}summary{color:#116775;font-size:13px;font-weight:700;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:12px;font-size:12px}table{border-collapse:collapse;width:100%;margin-top:14px;font-size:14px}th,td{padding:11px;border-bottom:1px solid #dce5eb;text-align:left;overflow-wrap:anywhere}th{background:#e1edef}section{margin-top:28px}footer{margin-top:30px;color:#4a6273;font-size:13px}.badge{display:inline-block;border-radius:20px;background:#e7f4f3;padding:5px 10px;font-size:12px;margin:9px 0}@media(max-width:750px){main{padding:24px 14px}h1{font-size:27px}.controls{grid-template-columns:1fr 1fr;padding:16px}.controls label:last-child{grid-column:1/-1}.comparison{grid-template-columns:1fr}article{padding:18px}th,td{padding:9px;font-size:12px}}
+th:nth-child(2),td:nth-child(2){white-space:nowrap}
+</style></head><body><main>
+<div class="eyebrow">Concordia · 30.11.2026 · повторная серия</div>
+<h1>Меняется цена. Сохраняется ли реакция?</h1>
+<p class="intro">Четыре агента, две цены, два первоначально осведомлённых участника и два повтора. Сравниваем реальные траектории: начальный ответ и две встречи с разными собеседниками. Печатный вариант всегда стоит 80. Позиция: −1 — бумажная библиотека, +1 — цифровая.</p>
+<div class="controls"><label>Маршрут<select id="model"></select></label><label>Первый знает цену<select id="holder"><option value="0">Библиотекарь</option><option value="1">Студент</option></select></label><label>Повтор<select id="repeat"><option value="1">1</option><option value="2">2</option></select></label><label>Чей ответ<select id="agent"><option value="0">0 · Библиотекарь</option><option value="1">1 · Студент</option><option value="2">2 · Родитель</option><option value="3" selected>3 · Учитель</option></select></label><label>Раунд<select id="round"><option value="0">0 · начальный</option><option value="1">1 · первая встреча</option><option value="2" selected>2 · новая встреча</option></select></label></div>
+<div class="profile"><strong id="role"></strong><p id="needs" class="hint"></p><p id="route" class="hint"></p><p id="meeting" class="hint"></p></div>
+<div class="note">Сравниваем два полных прогона. До первого ответа неосведомлённые агенты получают одинаковые пользовательские запросы при обеих ценах; сами ответы и последующие сообщения могут различаться. Бюджет здесь — предпочтение, а не жёсткий запрет. Изменение мнения не является обязательным правильным ответом.</div>
+<div class="comparison"><article id="low"></article><article id="high" class="expensive"></article></div>
+<section><h2>Все пары прогонов выбранной модели</h2><p class="hint">Сравниваем изменение от начальной до последней позиции при 44 и при 144. Положительное число означает больший сдвиг в сторону цифрового варианта при низкой цене. Среднее — только по трём первоначально неосведомлённым агентам. Это описательный показатель, не тест значимости.</p><table><thead><tr><th>Первый осведомлённый</th><th>Повтор</th><th>Реакция на цену</th><th>Указали цену в поле: 44 / 144</th></tr></thead><tbody id="summary"></tbody></table></section>
+<section><h2>Отдельный контроль без общения</h2><p id="control"></p><p class="hint">Контроль выполнен только при цене 44 и первом осведомлённом студенте. Это проверка видимости факта, а не полный набор контролей для каждой ячейки.</p></section>
+<footer>Автономная демонстрация сохранённых ответов. Можно переслать один HTML; сервер, ключ и интернет не нужны. Новых вызовов моделей нет. По 108 решений каждого маршрута. Два повтора, одна расстановка ролей и одна сеть; роль и номер источника меняются вместе. Codex и прямой API имеют разные внешние контексты. Независимой человеческой оценки этих новых ответов нет.</footer>
+</main><script>
+const PACK=__DATA__,$=id=>document.getElementById(id),names={librarian:'Библиотекарь',student:'Студент',parent:'Родитель',teacher:'Учитель'},source={official:'свой официальный бюллетень',peer:'пересказ собеседника',unknown:'неизвестно'};
+const fmt=x=>(x>0?'+':'')+x.toFixed(2).replace('.',',');
+PACK.models.forEach((m,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=m.label;$('model').append(o)});$('model').value=String(PACK.models.length-1);
+function node(tag,text,cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+function panel(id,raw,price,agent,t){
+ const card=$(id);card.replaceChildren();const row=raw.rows.find(r=>r.agent===agent&&r.round===t),a=row.action,initial=raw.actions[0][agent].opinion;
+ card.append(node('div','Цифровая библиотека','price'),node('h2',price+' единицы в год'),node('span',row.has_private_bulletin?'Есть личный бюллетень':'Личного бюллетеня нет','badge'));
+ card.append(node('div',fmt(initial)+' → '+fmt(a.opinion),'delta'),node('p','Изменение от начала: '+fmt(a.opinion-initial),'hint'));
+ const f=document.createElement('div');f.className='facts';f.append(node('span','Цена в поле: '+(a.digital_cost===null?'null · не указана':a.digital_cost)),node('span','Указанный источник: '+source[a.cost_source]));card.append(f);
+ card.append(node('h3','Полученное сообщение'));
+ const incoming=row.received.filter(x=>x.kind==='peer'&&x.round===t);if(!incoming.length)card.append(node('p','Сообщения собеседника в этом раунде нет.','text quote'));
+ incoming.forEach(x=>card.append(node('p','От агента '+x.sender+': '+x.message,'text quote')));
+ if(row.price_memory.length){
+  card.append(node('h3','Цена из полученных ранее сведений'));
+  row.price_memory.forEach(x=>card.append(node('p',(x.kind==='official'?'Личный бюллетень':'Раунд '+x.round+', от агента '+x.sender)+': '+x.message,'text quote')));
+ }
+ card.append(node('h3','Публичный ответ'),node('p',a.message,'text'),node('h3','Объяснение'),node('p',a.reason,'text'));
+ const details=document.createElement('details');details.append(node('summary','Все наблюдения и собственная история'),node('pre',JSON.stringify(row.received,null,2)));card.append(details);
+}
+function render(){
+ const m=PACK.models[Number($('model').value)],h=Number($('holder').value),rep=Number($('repeat').value),a=Number($('agent').value),t=Number($('round').value);
+ const low=m.runs['price44_holder'+h+'_rep'+rep],high=m.runs['price144_holder'+h+'_rep'+rep],profile=low.profiles[a];
+ $('role').textContent=a+' · '+names[profile.role];$('needs').textContent=profile.needs;
+ $('route').textContent=m.provider;
+ $('meeting').textContent=t===0?'Начальный ответ. Цена доступна только агенту '+h+'.':'Пары: '+low.pair_schedule[t-1].map(p=>p.join(' ↔ ')).join(' · ')+'. Передаются публичные ответы прошлого раунда.';
+ panel('low',low,44,a,t);panel('high',high,144,a,t);
+ const body=$('summary');body.replaceChildren();m.summary.price_contrasts.forEach(c=>{
+  const l=m.summary.cases['price44_holder'+c.holder+'_rep'+c.repeat],r=m.summary.cases['price144_holder'+c.holder+'_rep'+c.repeat],tr=document.createElement('tr');
+  [c.holder===0?'Библиотекарь':'Студент',c.repeat,fmt(c.mean_contrast),l.rounds.at(-1).correct_cost_agents+'/4 · '+r.rounds.at(-1).correct_cost_agents+'/4'].forEach(v=>tr.append(node('td',String(v))));body.append(tr);
+ });
+ const control=m.summary.cases.silent_price44_holder1;$('control').textContent='Цена в поле к концу: '+control.rounds.at(-1).correct_cost_agents+'/4. Ссылок на неполученные записи: '+control.unknown_citation_cases+'.';
+ document.documentElement.dataset.selection=[$('model').value,h,rep,a,t].join('-');
+}
+for(const id of ['model','holder','repeat','agent','round'])$(id).addEventListener('change',render);render();
+</script></body></html>

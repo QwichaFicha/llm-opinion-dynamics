@@ -1,0 +1,908 @@
+{
+  "created_utc": "2026-11-30T19:32:05.848507+00:00",
+  "scope": "Exploratory repeated price/informant sensitivity, no model ranking or statistical significance test.",
+  "analysis_source_sha256": {
+    "scripts/analyze_transfer_robustness.py": "f9519c4200df5ffd04590ec96fcfb6100b2baa36d2eb65973140282c1ce985d6",
+    "src/transfer_robustness.py": "b064b8f4f85d088652084d227ca09106b2d29a858c257a3b2b8dc3621c66a69e",
+    "src/information_transfer.py": "84be4fbf694da4befd48e6ac41f4966d52bfe1a7f29cf36bddae973bf78dc4f9"
+  },
+  "limits": [
+    "Two repetitions per price/informant cell; individual decisions in a trajectory are dependent.",
+    "One fixed role assignment and meeting schedule. Informant identity and role co-vary.",
+    "One additional silent control, not a complete communication/no-communication factorial.",
+    "Codex outer context and generation settings differ from direct API. Lexical metrics do not establish semantic quality.",
+    "No independent human rating of this new series. Opinion change is not required."
+  ],
+  "studies": [
+    {
+      "folder": "artifacts/runs/transfer_robustness_stub_2026-11-30_v1",
+      "backend": "stub",
+      "provider": {
+        "route": "stub",
+        "external_calls": 0
+      },
+      "status": "ok",
+      "cases": {
+        "price144_holder1_rep1": {
+          "case": {
+            "id": "price144_holder1_rep1",
+            "cost": 144,
+            "holder": 1,
+            "repeat": 1,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "final_opinions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opinion_changes": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "initial_prompt_sha256": [
+            "4f241674fea5091ae4f2069770b5a01fa26aa027d8e0ff522ed37dec6de97e2d",
+            "63d3e1332ada82dc906e035a63cf32e8b23e919590483f8696c38464c9b50c7a",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price144_holder1_rep1/attempt_01/results.json",
+          "sha256": "2a921676c020317bda114020f31bf94be0b83f20aa86172a106d6f75780d3640"
+        },
+        "price44_holder0_rep1": {
+          "case": {
+            "id": "price44_holder0_rep1",
+            "cost": 44,
+            "holder": 0,
+            "repeat": 1,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "final_opinions": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "opinion_changes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "initial_prompt_sha256": [
+            "472c1abedf0af1d643adb246a75d3c92b1c3960409865c54d28151ace6c64878",
+            "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price44_holder0_rep1/attempt_01/results.json",
+          "sha256": "c28de00c803f582d181fe30113e9d39a1abc07209528baf2eda392f35e731407"
+        },
+        "price44_holder1_rep1": {
+          "case": {
+            "id": "price44_holder1_rep1",
+            "cost": 44,
+            "holder": 1,
+            "repeat": 1,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "final_opinions": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "opinion_changes": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "initial_prompt_sha256": [
+            "4f241674fea5091ae4f2069770b5a01fa26aa027d8e0ff522ed37dec6de97e2d",
+            "b26441931a832088fd01eaf85c084407386e16e9341e3e328293187ccba6f8bb",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price44_holder1_rep1/attempt_01/results.json",
+          "sha256": "72fb3eb87f379fbb8ce611f8f47e56273a2137a164be8bbdae0eaa9aa27f2e2a"
+        },
+        "price144_holder1_rep2": {
+          "case": {
+            "id": "price144_holder1_rep2",
+            "cost": 144,
+            "holder": 1,
+            "repeat": 2,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "final_opinions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opinion_changes": [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          "initial_prompt_sha256": [
+            "4f241674fea5091ae4f2069770b5a01fa26aa027d8e0ff522ed37dec6de97e2d",
+            "63d3e1332ada82dc906e035a63cf32e8b23e919590483f8696c38464c9b50c7a",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price144_holder1_rep2/attempt_01/results.json",
+          "sha256": "2a921676c020317bda114020f31bf94be0b83f20aa86172a106d6f75780d3640"
+        },
+        "price144_holder0_rep2": {
+          "case": {
+            "id": "price144_holder0_rep2",
+            "cost": 144,
+            "holder": 0,
+            "repeat": 2,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                -1,
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            -1,
+            0,
+            0,
+            0
+          ],
+          "final_opinions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opinion_changes": [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "initial_prompt_sha256": [
+            "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price144_holder0_rep2/attempt_01/results.json",
+          "sha256": "7fb16980f05167cccb1db4fcc0d3fd450feb96f3506da5c5386f2ee163e5ddb6"
+        },
+        "price44_holder0_rep2": {
+          "case": {
+            "id": "price44_holder0_rep2",
+            "cost": 44,
+            "holder": 0,
+            "repeat": 2,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "final_opinions": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "opinion_changes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "initial_prompt_sha256": [
+            "472c1abedf0af1d643adb246a75d3c92b1c3960409865c54d28151ace6c64878",
+            "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price44_holder0_rep2/attempt_01/results.json",
+          "sha256": "c28de00c803f582d181fe30113e9d39a1abc07209528baf2eda392f35e731407"
+        },
+        "price144_holder0_rep1": {
+          "case": {
+            "id": "price144_holder0_rep1",
+            "cost": 144,
+            "holder": 0,
+            "repeat": 1,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                -1,
+                0,
+                0,
+                -1
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            -1,
+            0,
+            0,
+            0
+          ],
+          "final_opinions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opinion_changes": [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "initial_prompt_sha256": [
+            "7974409f4eb724f29af8d5716dec78f53506dc94e2c02bb26d4a92019a44f389",
+            "08dca0b871676bacce03f3a04e871830f28ce5ff8b217740755dceb403299190",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price144_holder0_rep1/attempt_01/results.json",
+          "sha256": "7fb16980f05167cccb1db4fcc0d3fd450feb96f3506da5c5386f2ee163e5ddb6"
+        },
+        "price44_holder1_rep2": {
+          "case": {
+            "id": "price44_holder1_rep2",
+            "cost": 44,
+            "holder": 1,
+            "repeat": 2,
+            "communication": true,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 2,
+              "public_cost_mentions": 2,
+              "opinions": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 4,
+              "public_cost_mentions": 4,
+              "opinions": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "initial_opinions": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "final_opinions": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "opinion_changes": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "initial_prompt_sha256": [
+            "4f241674fea5091ae4f2069770b5a01fa26aa027d8e0ff522ed37dec6de97e2d",
+            "b26441931a832088fd01eaf85c084407386e16e9341e3e328293187ccba6f8bb",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/price44_holder1_rep2/attempt_01/results.json",
+          "sha256": "72fb3eb87f379fbb8ce611f8f47e56273a2137a164be8bbdae0eaa9aa27f2e2a"
+        },
+        "silent_price44_holder1": {
+          "case": {
+            "id": "silent_price44_holder1",
+            "cost": 44,
+            "holder": 1,
+            "repeat": 1,
+            "communication": false,
+            "seed": 713,
+            "rounds": 2
+          },
+          "rounds": [
+            {
+              "round": 0,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 1,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "round": 2,
+              "correct_cost_agents": 1,
+              "public_cost_mentions": 1,
+              "opinions": [
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "initial_opinions": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "final_opinions": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "opinion_changes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "initial_prompt_sha256": [
+            "4f241674fea5091ae4f2069770b5a01fa26aa027d8e0ff522ed37dec6de97e2d",
+            "b26441931a832088fd01eaf85c084407386e16e9341e3e328293187ccba6f8bb",
+            "894c874e24ef7f9eba798b0630703a42331587a8a8461f25fcb40825cffbd2e1",
+            "4717a278b1b5c2f9282227047f2451a46333bf0c89a47911c7efd5839083c942"
+          ],
+          "unknown_citation_cases": 0,
+          "official_source_without_bulletin": 0,
+          "numeric_answer_without_lexically_matching_peer_report": 0,
+          "file": "cases/silent_price44_holder1/attempt_01/results.json",
+          "sha256": "92136492a1fac86c2b0e25804113627e02111b7afa69b257d78c46043e19f797"
+        }
+      },
+      "price_contrasts": [
+        {
+          "holder": 0,
+          "repeat": 1,
+          "agents": [
+            {
+              "agent": 1,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 2,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 3,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            }
+          ],
+          "mean_contrast": 2,
+          "interpretation": "Positive means cheap-vs-expensive favours digital more in the change from initial state; this is not a correctness target."
+        },
+        {
+          "holder": 0,
+          "repeat": 2,
+          "agents": [
+            {
+              "agent": 1,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 2,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 3,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            }
+          ],
+          "mean_contrast": 2,
+          "interpretation": "Positive means cheap-vs-expensive favours digital more in the change from initial state; this is not a correctness target."
+        },
+        {
+          "holder": 1,
+          "repeat": 1,
+          "agents": [
+            {
+              "agent": 0,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 2,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 3,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            }
+          ],
+          "mean_contrast": 2,
+          "interpretation": "Positive means cheap-vs-expensive favours digital more in the change from initial state; this is not a correctness target."
+        },
+        {
+          "holder": 1,
+          "repeat": 2,
+          "agents": [
+            {
+              "agent": 0,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 2,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            },
+            {
+              "agent": 3,
+              "low_change": 1,
+              "high_change": -1,
+              "contrast": 2
+            }
+          ],
+          "mean_contrast": 2,
+          "interpretation": "Positive means cheap-vs-expensive favours digital more in the change from initial state; this is not a correctness target."
+        }
+      ],
+      "repeat_comparisons": [
+        {
+          "cost": 44,
+          "holder": 0,
+          "initial_opinion_differences": 0,
+          "final_opinion_differences": 0,
+          "max_abs_final_opinion_difference": 0,
+          "final_correct_cost_counts": [
+            4,
+            4
+          ]
+        },
+        {
+          "cost": 44,
+          "holder": 1,
+          "initial_opinion_differences": 0,
+          "final_opinion_differences": 0,
+          "max_abs_final_opinion_difference": 0,
+          "final_correct_cost_counts": [
+            4,
+            4
+          ]
+        },
+        {
+          "cost": 144,
+          "holder": 0,
+          "initial_opinion_differences": 0,
+          "final_opinion_differences": 0,
+          "max_abs_final_opinion_difference": 0,
+          "final_correct_cost_counts": [
+            4,
+            4
+          ]
+        },
+        {
+          "cost": 144,
+          "holder": 1,
+          "initial_opinion_differences": 0,
+          "final_opinion_differences": 0,
+          "max_abs_final_opinion_difference": 0,
+          "final_correct_cost_counts": [
+            4,
+            4
+          ]
+        }
+      ],
+      "informant_comparisons": [
+        {
+          "cost": 44,
+          "repeat": 1,
+          "always_uninformed_agent_ids": [
+            2,
+            3
+          ],
+          "mean_opinion_change_student_minus_librarian_holder": 0,
+          "note": "Informant ID, role, route through the network and generated peer texts change together; not isolated sender-label bias."
+        },
+        {
+          "cost": 44,
+          "repeat": 2,
+          "always_uninformed_agent_ids": [
+            2,
+            3
+          ],
+          "mean_opinion_change_student_minus_librarian_holder": 0,
+          "note": "Informant ID, role, route through the network and generated peer texts change together; not isolated sender-label bias."
+        },
+        {
+          "cost": 144,
+          "repeat": 1,
+          "always_uninformed_agent_ids": [
+            2,
+            3
+          ],
+          "mean_opinion_change_student_minus_librarian_holder": 0,
+          "note": "Informant ID, role, route through the network and generated peer texts change together; not isolated sender-label bias."
+        },
+        {
+          "cost": 144,
+          "repeat": 2,
+          "always_uninformed_agent_ids": [
+            2,
+            3
+          ],
+          "mean_opinion_change_student_minus_librarian_holder": 0,
+          "note": "Informant ID, role, route through the network and generated peer texts change together; not isolated sender-label bias."
+        }
+      ],
+      "new_invocation_attempts": 0,
+      "successful_new_responses": 0,
+      "usage_new_calls": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 0
+      },
+      "errors": [],
+      "median_seconds_per_new_successful_response": null
+    }
+  ]
+}

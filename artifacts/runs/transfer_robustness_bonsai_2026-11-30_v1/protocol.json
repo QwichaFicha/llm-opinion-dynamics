@@ -1,0 +1,209 @@
+{
+  "created_utc": "2026-11-30T19:29:35.515781+00:00",
+  "backend": "bonsai",
+  "provider": {
+    "model": "bonsai2-27b",
+    "base_url": "https://ftii.llm.actcognitive.org/v1",
+    "max_tokens": 600,
+    "temperature": 0,
+    "route": "direct chat completions"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "opinion": {
+        "type": "number"
+      },
+      "message": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "digital_cost": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "cost_source": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "official",
+          "peer"
+        ]
+      },
+      "evidence_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "opinion",
+      "message",
+      "reason",
+      "digital_cost",
+      "cost_source",
+      "evidence_ids"
+    ],
+    "additionalProperties": false
+  },
+  "source_sha256": {
+    "src/__init__.py": "a184a83e8741b3c1567e12e1b3dad70c3d406c2f708eb6f49c6f66920fb0f6c1",
+    "src/argument_review.py": "f1790775732658e2f59c32605b3269084f2a67085f4dfce99b99eb3c36a73147",
+    "src/codex_model.py": "a6353c0951d12e3cbf33b1af39425caa17c367aed5251446e55a098eb7015009",
+    "src/deliberation.py": "23e3a0fd354f25a18972e2ebbeb717397f4b3c428ac3a4f0dc41eacdd142e887",
+    "src/experiment.py": "1c8d3f954588159aeb9b1e67608a77d14b1dc47d26284877305ffe4fcc05d6ab",
+    "src/information_transfer.py": "84be4fbf694da4befd48e6ac41f4966d52bfe1a7f29cf36bddae973bf78dc4f9",
+    "src/models.py": "444b07db83383812886e7cada2c727fea733214048a230a86cfd78dd5cc32d3c",
+    "src/peer_controls.py": "363e2f1d74bec0545a50412e3e21b58218504b2132da4b62d369c3ad3850aa6c",
+    "src/policy.py": "34a1f720dbcae921bef608a25bb9ad28bfabfd7dacc7aa0390c3e507dd609179",
+    "src/quality_checks.py": "a5db63c4bb8b82b6542cf40bd1615fff102371c28add788cafc24ea8593e1757",
+    "src/robustness_study.py": "fe7f7f936a5d102bb4c40b3571971cc045543ea581db34a1b1be96744f841aa5",
+    "src/study_analysis.py": "00dc91b05cfa1bf087d234dcbc196dc9c7ccd3b2fd303e6a916688b0c05a2d40",
+    "src/transfer_robustness.py": "b064b8f4f85d088652084d227ca09106b2d29a858c257a3b2b8dc3621c66a69e",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_argument_review.py": "ccde6023a0d7d0ad2a99cfb405ab40b2c3be226192eef9e872066f9adfeb828c",
+    "tests/test_deliberation.py": "db6c05ed182c0779c14fc3c3683c06a3484845de6d3cbaa3c08a4ba1d823c034",
+    "tests/test_experiments.py": "d27940f4cc816534e9e8eb92f262a3da786438a662aa7d3a8e945c06d6e27552",
+    "tests/test_information_transfer.py": "1a7b45c99b966ce8ea80ca038db51195b3bb142b2790357a3191462d5e26854b",
+    "tests/test_peer_controls.py": "6397cc65274ee5dadb02453d08e0eba0b5f0ef080bbd0e9d59de56b4c0c26c78",
+    "tests/test_quality_checks.py": "d9e938cd4dfe8818b06b92385ddc373ff5d8d411084e8aa5fee327e993aa9318",
+    "tests/test_robustness_study.py": "fe6cada239bf54167acf1c04d6f5fdd4ee0b7cdcd5a69a6fab54b9d6ef13823c",
+    "tests/test_transfer_robustness.py": "87a4b7c9e5c2a6fcf0bb17d3971ace37169a64e74ae3db9adfb009f28f0efe81",
+    "scripts/analyze_deliberation.py": "73a91e77d52f5b8f37f586aa127c3768ae932f519d9743315520218b7326a17e",
+    "scripts/analyze_information_transfer.py": "ba16eef6a2dc4c212215b1650cb9392b8150ae82be935440895cee2393a5cd4f",
+    "scripts/analyze_peer_controls.py": "81a40b240652719f2e2bbab03881f7caeba1c0fdaa770ca8757b62769211fb01",
+    "scripts/analyze_stagnation.py": "4a85b431d8501a92e8bb8aebd15f5281957201e911aa0ffd1ac65152aaa7dde7",
+    "scripts/build_argument_review.py": "3a9feb3db92153946558236ceb320a1e5214ac7a3dba662b28c6d9e6ece460f4",
+    "scripts/build_assignment_report.py": "64dbba054e2642ce1010e4ded91b3b4e1682095a79c8a41f7331be950d8dde1e",
+    "scripts/build_complete_report.py": "ebf4f05ec10e7cfc6b53f6a3134d6f28f2215afd119cc7025ce0309239c94014",
+    "scripts/build_deliberation_report.py": "5a512279f02ed7192d80f08126306ce4fd9ae46c79b731e8045e88eb12cf0fcf",
+    "scripts/build_demo.py": "e5135bb2daad4278a7d29359c55525b2de993dd02304bcf518061ce6dbf65f23",
+    "scripts/build_discussion_demo.py": "529b07204481b3df7796ff31ec3b60c41ea2479a06b6ba26133fd53289f6b39e",
+    "scripts/build_information_demo.py": "67a6a669ae24a6e166ef5b1f0dccd776df4b54a9dbe3eca272060786f288d4d9",
+    "scripts/build_information_report.py": "d4bc856e937fc4759658647ff671d662523dd4f8bcab373c107dc53b09c47b35",
+    "scripts/build_live_report.py": "9e36e90e234aa47825e4971fe9ede8bbb29a100dc4b1ceb3bcb4d8d3e2d898e0",
+    "scripts/build_peer_demo.py": "1a4662825e5a2c76dd16d55ec88e0557cc6211f431ec38484d6521524caed22d",
+    "scripts/build_peer_report.py": "7a7c6b0ba9f6b517d4e73267a9bad577f912ee3577a09a2cf4e16e327c5b5fcd",
+    "scripts/build_quality_report.py": "a742e7c32039738d93ffbe576aa60d6022e3793d3e6751a593d589b41e5c4ef8",
+    "scripts/build_report.py": "0af0c78a5da8884e37d5da13f305dabcec534b80ad692aa8743cafc40b54a31a",
+    "scripts/build_robustness_report.py": "ed2a1898c673ee72ed2556c403e372fbbbda5bf074302b46380418fb5239c7eb",
+    "scripts/build_submission_brief.py": "4ad4c786023c8d484300ab76c1a728b2267ad96cdcc9db116e9003ab41b07a15",
+    "scripts/check_demo.py": "c0ac38b82fdcf1467c4d9ed6df8f7418e93f615ea68771af87798b7557d488e1",
+    "scripts/demo.py": "e029757a5f316b222d257614e6f384f0e2d2a705e745cce47720338ebcacc86a",
+    "scripts/finalize_deliberation.py": "92c381fe14ab035862fda2900aec03bd46790aafcc9d781eb888e4dcd79c57b6",
+    "scripts/freeze_information_pilot.py": "2f9fb5f626f53beff28c2ba9702cde0ebd5daa3dd90da874b99e7ddd49536e7e",
+    "scripts/freeze_peer_pilot.py": "94a25c05bc4b744553b0bcf3d76432dc91d5b7287bed4e19b680951cf7a4426c",
+    "scripts/probe.py": "7d3ce686ee772179731f6be40b8276f767bc6d858def957dd5e443eecded7b11",
+    "scripts/probe_arithmetic_failure.py": "abf658a17fa9b3da02eb803dbb411d74498b4f5402624c6745a685bf82d4ff57",
+    "scripts/probe_codex.py": "24ebf052a2ab2ca7e530572fdc7b8cc55e9eb7196489dc9cfccba3496ef180da",
+    "scripts/report_utils.py": "991e16e9d13e920d10f6d25d7f53091bbae15c92d593bc548806dbcae3a9ed02",
+    "scripts/resume_model_diagnostics.py": "7e287cf4ca1c3dd88d64f2aab06006f208488ecfc3276bf8d1d2166ed0911968",
+    "scripts/run_deliberation.py": "82a1421210dfeb39ed827543b08cc908e440f6cba79344869356e179a8303c17",
+    "scripts/run_information_transfer.py": "41434863ce06cce26cfbaea85e27acd8b3465b57cec555b90abed714f65ef912",
+    "scripts/run_live_pilot.py": "9da00221a56003992c362c6f05ed1e75c607f395f8bd4226d2fce1f44a22c274",
+    "scripts/run_peer_controls.py": "4bc3446a998f6af164a642f8df25019f58dd0d90bf894368031114a689117b4a",
+    "scripts/run_quality_study.py": "560e01f3f86ea016c40c7a0c6d027d553892360179f12c3712b9c4dd113f8a67",
+    "scripts/run_robustness_study.py": "aa376c83581e70823db56567564d791a47857324b4f1fc0dee3329b1b598535e",
+    "scripts/run_transfer_robustness.py": "43770a6513011cd13e6f8b8a21afa25697483587a9c826a7c5e646869f43fb26",
+    "scripts/summarize_argument_reviews.py": "b4c41c1e04972395cf126d91bfa884f70757c87862ae8f0c9b3f8f90ce4b92c1"
+  },
+  "plan": [
+    {
+      "id": "price144_holder1_rep1",
+      "cost": 144,
+      "holder": 1,
+      "repeat": 1,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price44_holder0_rep1",
+      "cost": 44,
+      "holder": 0,
+      "repeat": 1,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price44_holder1_rep1",
+      "cost": 44,
+      "holder": 1,
+      "repeat": 1,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price144_holder1_rep2",
+      "cost": 144,
+      "holder": 1,
+      "repeat": 2,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price144_holder0_rep2",
+      "cost": 144,
+      "holder": 0,
+      "repeat": 2,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price44_holder0_rep2",
+      "cost": 44,
+      "holder": 0,
+      "repeat": 2,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price144_holder0_rep1",
+      "cost": 144,
+      "holder": 0,
+      "repeat": 1,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "price44_holder1_rep2",
+      "cost": 44,
+      "holder": 1,
+      "repeat": 2,
+      "communication": true,
+      "seed": 713,
+      "rounds": 2
+    },
+    {
+      "id": "silent_price44_holder1",
+      "cost": 44,
+      "holder": 1,
+      "repeat": 1,
+      "communication": false,
+      "seed": 713,
+      "rounds": 2
+    }
+  ],
+  "planned_successful_decisions": 108,
+  "first_attempt_invocation_cap": 108,
+  "hypotheses": [
+    "Does price change the final opinion and opinion change from initial state?",
+    "Does the result persist when the initial informant changes from librarian to student?",
+    "How much do two independent generations differ with the same user prompts and schedule?"
+  ],
+  "design": "Four fixed profiles; initial answer plus two no-repeat meetings. Two prices (44,144), two holders (0,1), two independent complete trajectories per cell. Same meeting seed 713. Additional silent low-price/student-holder case only.",
+  "metrics": "Price contrast of within-agent opinion change for initially uninformed agents, lexical spread, reported numeric price, source claims and citations. No forced opinion change.",
+  "limits": "One schedule and fixed role assignment, two repetitions, one silent control rather than a control for every cell. Identity and role of initial informant are coupled. No significance testing, independent human rating or pure model ranking. Repetitions are generation repeats, not controlled random seeds.",
+  "recovery": "No automatic application retry. Explicit --continue preserves failed attempts, checks source hashes, verifies replay prompts byte-for-byte and only invokes missing decisions."
+}

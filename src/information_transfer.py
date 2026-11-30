@@ -91,9 +91,11 @@ def mentions_cost(message,cost):
     return any(float(m.group())==cost for m in re.finditer(r'(?<![\w.])-?\d+(?:\.\d+)?',message))
 
 
-def simulate(model,*,communication=True,cost=144,seed=713,reverse=False,progress=None):
+def simulate(model,*,communication=True,cost=144,seed=713,holder=0,rounds=3,reverse=False,progress=None):
     if type(cost) is not int or cost<=0:raise ValueError('Use a positive integer private cost')
-    schedule=pair_schedule(seed,4)
+    if type(holder) is not int or not 0<=holder<4:raise ValueError('Holder must be an agent ID from 0 to 3')
+    if type(rounds) is not int or not 0<=rounds<=3:raise ValueError('Use 0..3 no-repeat discussion rounds')
+    schedule=pair_schedule(seed,4)[:rounds]
     agents=[make_agent(p,model) for p in PROFILES]
     observations=[[] for _ in agents];rows=[];actions=[]
     private={'id':'PRIVATE_COST','kind':'official','round':0,
@@ -101,8 +103,8 @@ def simulate(model,*,communication=True,cost=144,seed=713,reverse=False,progress
     def deliver(i,record):
         agents[i].observe(json.dumps(record));observations[i].append(copy.deepcopy(record))
     for i in range(4):deliver(i,PUBLIC)
-    deliver(0,private)
-    for t in range(4):
+    deliver(holder,private)
+    for t in range(rounds+1):
         if t and communication:
             for left,right in schedule[t-1]:
                 for recipient,sender in ((left,right),(right,left)):
@@ -118,14 +120,14 @@ def simulate(model,*,communication=True,cost=144,seed=713,reverse=False,progress
             valid_ids={x['id'] for x in received if 'id' in x}
             rows.append({'agent':i,'round':t,'action':action,'received':received,
                 'correct_cost':action['digital_cost']==cost,
-                'has_private_bulletin':i==0,'peer_cost_mention_received':bool(peer_mentions),
+                'has_private_bulletin':i==holder,'peer_cost_mention_received':bool(peer_mentions),
                 'unknown_citations':sorted(set(action['evidence_ids'])-valid_ids),
                 'public_cost_mention':mentions_cost(action['message'],cost)})
             if progress:progress(rows,model.calls)
         ordered=[current[i] for i in range(4)];actions.append(ordered)
         # Synchronised delivery: nobody sees a same-round generated answer.
         for i,action in enumerate(ordered):deliver(i,{'kind':'self','round':t,**action})
-    return {'status':'ok','communication':communication,'private_cost':cost,'seed':seed,
+    return {'status':'ok','communication':communication,'private_cost':cost,'seed':seed,'holder':holder,'rounds':rounds,
             'profiles':PROFILES,'pair_schedule':schedule,'rows':rows,'actions':actions,'calls':model.calls}
 
 
