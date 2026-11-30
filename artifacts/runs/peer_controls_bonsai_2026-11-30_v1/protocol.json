@@ -1,0 +1,407 @@
+{
+  "created_utc": "2026-11-30T11:12:32.186883+00:00",
+  "backend": "bonsai",
+  "provider": {
+    "model": "bonsai2-27b",
+    "base_url": "https://ftii.llm.actcognitive.org/v1",
+    "max_tokens": 600,
+    "temperature": 0
+  },
+  "source": "artifacts/runs/deliberation_bonsai_2026-11-25_v1/rotating_text.json",
+  "source_run_sha256": "2a0d6322a818d009a801407fee0cd106a188123ed7760c33091ee732c6677a88",
+  "source_sha256": {
+    "src/codex_model.py": "0db92580b07b254cf23a55ad996ed944a2cf268a364537a8a3f405424bb6e55d",
+    "src/deliberation.py": "23e3a0fd354f25a18972e2ebbeb717397f4b3c428ac3a4f0dc41eacdd142e887",
+    "src/experiment.py": "1c8d3f954588159aeb9b1e67608a77d14b1dc47d26284877305ffe4fcc05d6ab",
+    "src/models.py": "444b07db83383812886e7cada2c727fea733214048a230a86cfd78dd5cc32d3c",
+    "src/peer_controls.py": "363e2f1d74bec0545a50412e3e21b58218504b2132da4b62d369c3ad3850aa6c",
+    "src/policy.py": "34a1f720dbcae921bef608a25bb9ad28bfabfd7dacc7aa0390c3e507dd609179",
+    "src/quality_checks.py": "a5db63c4bb8b82b6542cf40bd1615fff102371c28add788cafc24ea8593e1757",
+    "src/robustness_study.py": "fe7f7f936a5d102bb4c40b3571971cc045543ea581db34a1b1be96744f841aa5",
+    "src/study_analysis.py": "00dc91b05cfa1bf087d234dcbc196dc9c7ccd3b2fd303e6a916688b0c05a2d40",
+    "src/__init__.py": "a184a83e8741b3c1567e12e1b3dad70c3d406c2f708eb6f49c6f66920fb0f6c1",
+    "tests/test_deliberation.py": "db6c05ed182c0779c14fc3c3683c06a3484845de6d3cbaa3c08a4ba1d823c034",
+    "tests/test_experiments.py": "d27940f4cc816534e9e8eb92f262a3da786438a662aa7d3a8e945c06d6e27552",
+    "tests/test_peer_controls.py": "6397cc65274ee5dadb02453d08e0eba0b5f0ef080bbd0e9d59de56b4c0c26c78",
+    "tests/test_quality_checks.py": "d9e938cd4dfe8818b06b92385ddc373ff5d8d411084e8aa5fee327e993aa9318",
+    "tests/test_robustness_study.py": "fe6cada239bf54167acf1c04d6f5fdd4ee0b7cdcd5a69a6fab54b9d6ef13823c",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/run_peer_controls.py": "4bc3446a998f6af164a642f8df25019f58dd0d90bf894368031114a689117b4a",
+    "scripts/run_deliberation.py": "82a1421210dfeb39ed827543b08cc908e440f6cba79344869356e179a8303c17"
+  },
+  "plan": [
+    {
+      "id": "r4_a1_none",
+      "round": 4,
+      "agent": 1,
+      "mode": "none"
+    },
+    {
+      "id": "r4_a1_fixed",
+      "round": 4,
+      "agent": 1,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a1_shuffled",
+      "round": 4,
+      "agent": 1,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r4_a1_rotating_repeat",
+      "round": 4,
+      "agent": 1,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a1_rotating",
+      "round": 4,
+      "agent": 1,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a4_fixed",
+      "round": 4,
+      "agent": 4,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a4_rotating",
+      "round": 4,
+      "agent": 4,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a4_shuffled",
+      "round": 4,
+      "agent": 4,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r4_a4_none",
+      "round": 4,
+      "agent": 4,
+      "mode": "none"
+    },
+    {
+      "id": "r4_a4_rotating_repeat",
+      "round": 4,
+      "agent": 4,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a2_none",
+      "round": 4,
+      "agent": 2,
+      "mode": "none"
+    },
+    {
+      "id": "r4_a2_fixed",
+      "round": 4,
+      "agent": 2,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a2_rotating",
+      "round": 4,
+      "agent": 2,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a2_rotating_repeat",
+      "round": 4,
+      "agent": 2,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a2_shuffled",
+      "round": 4,
+      "agent": 2,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a5_fixed",
+      "round": 2,
+      "agent": 5,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a5_rotating_repeat",
+      "round": 2,
+      "agent": 5,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r2_a5_none",
+      "round": 2,
+      "agent": 5,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a5_shuffled",
+      "round": 2,
+      "agent": 5,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a5_rotating",
+      "round": 2,
+      "agent": 5,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a0_rotating_repeat",
+      "round": 4,
+      "agent": 0,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a0_fixed",
+      "round": 4,
+      "agent": 0,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a0_none",
+      "round": 4,
+      "agent": 0,
+      "mode": "none"
+    },
+    {
+      "id": "r4_a0_rotating",
+      "round": 4,
+      "agent": 0,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a0_shuffled",
+      "round": 4,
+      "agent": 0,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r4_a5_rotating_repeat",
+      "round": 4,
+      "agent": 5,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a5_shuffled",
+      "round": 4,
+      "agent": 5,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r4_a5_fixed",
+      "round": 4,
+      "agent": 5,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a5_none",
+      "round": 4,
+      "agent": 5,
+      "mode": "none"
+    },
+    {
+      "id": "r4_a5_rotating",
+      "round": 4,
+      "agent": 5,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a2_rotating_repeat",
+      "round": 2,
+      "agent": 2,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r2_a2_none",
+      "round": 2,
+      "agent": 2,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a2_fixed",
+      "round": 2,
+      "agent": 2,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a2_shuffled",
+      "round": 2,
+      "agent": 2,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a2_rotating",
+      "round": 2,
+      "agent": 2,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a0_none",
+      "round": 2,
+      "agent": 0,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a0_shuffled",
+      "round": 2,
+      "agent": 0,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a0_fixed",
+      "round": 2,
+      "agent": 0,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a0_rotating_repeat",
+      "round": 2,
+      "agent": 0,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r2_a0_rotating",
+      "round": 2,
+      "agent": 0,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a1_shuffled",
+      "round": 2,
+      "agent": 1,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a1_rotating",
+      "round": 2,
+      "agent": 1,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a1_none",
+      "round": 2,
+      "agent": 1,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a1_fixed",
+      "round": 2,
+      "agent": 1,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a1_rotating_repeat",
+      "round": 2,
+      "agent": 1,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a3_shuffled",
+      "round": 4,
+      "agent": 3,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r4_a3_fixed",
+      "round": 4,
+      "agent": 3,
+      "mode": "fixed"
+    },
+    {
+      "id": "r4_a3_rotating",
+      "round": 4,
+      "agent": 3,
+      "mode": "rotating"
+    },
+    {
+      "id": "r4_a3_rotating_repeat",
+      "round": 4,
+      "agent": 3,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r4_a3_none",
+      "round": 4,
+      "agent": 3,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a4_shuffled",
+      "round": 2,
+      "agent": 4,
+      "mode": "shuffled"
+    },
+    {
+      "id": "r2_a4_rotating",
+      "round": 2,
+      "agent": 4,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a4_none",
+      "round": 2,
+      "agent": 4,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a4_rotating_repeat",
+      "round": 2,
+      "agent": 4,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r2_a4_fixed",
+      "round": 2,
+      "agent": 4,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a3_none",
+      "round": 2,
+      "agent": 3,
+      "mode": "none"
+    },
+    {
+      "id": "r2_a3_fixed",
+      "round": 2,
+      "agent": 3,
+      "mode": "fixed"
+    },
+    {
+      "id": "r2_a3_rotating_repeat",
+      "round": 2,
+      "agent": 3,
+      "mode": "rotating_repeat"
+    },
+    {
+      "id": "r2_a3_rotating",
+      "round": 2,
+      "agent": 3,
+      "mode": "rotating"
+    },
+    {
+      "id": "r2_a3_shuffled",
+      "round": 2,
+      "agent": 3,
+      "mode": "shuffled"
+    }
+  ],
+  "invocation_cap": 60,
+  "order_seed": 3030,
+  "scope": "Matched one-step counterfactual responses at rounds 2 and 4, all six agents. Frozen prefixes are replayed without new inference. Not new closed-loop group trajectories.",
+  "held_constant": "Within each agent/round: profile, current opinion, own argument history, official evidence, action schema and provider route.",
+  "shuffled": "Permute text contents bijectively while retaining rotating sender labels. No self text or original sender text. Text donor is recorded only in audit metadata. This is deliberately synthetic attribution.",
+  "repeat": "rotating and rotating_repeat have byte-identical user prompts; duplicate baseline diagnoses generation variability.",
+  "hypotheses": [
+    "Does removing a peer statement alter the response relative to duplicate-baseline variability?",
+    "Does sender/partner or permuted text alter opinion or argument?",
+    "Do factual or argument errors persist across interventions?"
+  ],
+  "limits": "60 invocations maximum per provider; no application retries. A CLI invocation may include internal retries.",
+  "interpretation": "One profile permutation and two decision states per participant; dependent paired observations. No significance test or pure ranking of models."
+}

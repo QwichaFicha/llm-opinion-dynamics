@@ -5,7 +5,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const discussion=process.argv[3]==='discussion';
-const qa=path.join(root,'reports','qa',discussion?'discussion':'demo');await fs.mkdir(qa,{recursive:true});
+const review=process.argv[3]==='review';
+const peerControls=process.argv[3]==='peer-controls';
+const qa=path.join(root,'reports','qa',peerControls?'peer-controls':review?'argument-review':discussion?'discussion':'demo');await fs.mkdir(qa,{recursive:true});
 if(typeof WebSocket!=='function')throw Error('Node 22+ with built-in WebSocket is required');
 const profile=await fs.mkdtemp(path.join(qa,'cdp-profile-'));
 const chrome=spawn(process.argv[2],[ '--headless=new','--disable-gpu','--disable-background-networking',
@@ -33,11 +35,53 @@ try{
  const evaluate=async expression=>{const result=await command('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
  await command('Page.enable');await command('Runtime.enable');const results=[];
  for(const [label,width,height,mobile] of [['desktop',1280,1400,false],['mobile',420,1900,true]]){
+  if(review){await fs.mkdir(path.join(qa,label),{recursive:true});await command('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:path.join(qa,label)});}
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-  await command('Page.navigate',{url:pathToFileURL(path.join(root,'demo',discussion?'discussion.html':'replay.html')).href});
-  let ready=false;for(let i=0;i<100;i++){if(await evaluate(discussion?"Boolean(document.getElementById('message')?.textContent)":"document.documentElement.dataset.case==='combined_11'")){ready=true;break;}await sleep(50);}
+  const page=review?path.resolve(root,process.argv[4]):path.join(root,'demo',peerControls?'peer_controls.html':discussion?'discussion.html':'replay.html');
+  await command('Page.navigate',{url:pathToFileURL(page).href});
+  let ready=false;for(let i=0;i<100;i++){if(await evaluate((discussion||review||peerControls)?"Boolean(document.getElementById('message')?.textContent)":"document.documentElement.dataset.case==='combined_11'")){ready=true;break;}await sleep(50);}
   if(!ready)throw Error('Replay did not render');
-  const result=discussion?await evaluate(`(()=>{
+  const result=peerControls?await evaluate(`(()=>{
+   const d=document,checks=[],ok=(name,v)=>{checks.push({name,passed:Boolean(v)});if(!v)throw Error(name);};
+   const change=(id,value)=>{d.getElementById(id).value=String(value);d.getElementById(id).dispatchEvent(new Event('change'));};
+   ok('exact viewport',innerWidth===${width});ok('two model routes',Object.keys(PEER.models).length===2);
+   ok('twelve matched blocks per route',Object.values(PEER.models).every(r=>Object.keys(r.blocks).length===12));
+   change('model','bonsai');change('round',4);change('agent',5);change('mode','shuffled');
+   ok('known baseline position',d.getElementById('baseline-opinion').textContent===fmt(1));
+   ok('known shuffled position',d.getElementById('variant-opinion').textContent===fmt(-1));
+   const before=d.getElementById('prior').textContent,base=d.getElementById('message').textContent;
+   change('mode','none');ok('no-message input empty',d.getElementById('variant-peer').textContent==='Сообщения нет.');
+   ok('invariant state displayed',d.getElementById('prior').textContent===before&&d.getElementById('message').textContent===base);
+   change('mode','rotating_repeat');ok('duplicate baseline text',d.getElementById('variant-message').textContent===base);
+   change('agent',2);change('round',2);ok('block selection',d.documentElement.dataset.block==='bonsai-r2-a2');
+   change('model','codex');ok('second route selection',d.documentElement.dataset.block==='codex-r2-a2');
+   ok('all four contrasts shown',d.querySelectorAll('#summary tr').length===4);
+   ok('one-step scope explained',d.getElementById('scope').textContent.includes('одношаговые'));
+   ok('no horizontal overflow',d.documentElement.scrollWidth<=innerWidth);
+   change('model','bonsai');change('round',4);change('agent',5);change('mode','shuffled');
+   return {checks,viewport:innerWidth,overflow:d.documentElement.scrollWidth>innerWidth};
+  })()`):review?await evaluate(`(async()=>{
+   const checks=[],ok=(name,v)=>{checks.push({name,passed:Boolean(v)});if(!v)throw Error(name);};
+   state={reviewer:'browser_test',ratings:{}};index=0;render();
+   ok('exact viewport',innerWidth===${width});ok('24 review items',PACK.cases.length===24);ok('seven criteria',PACK.rubric.length===7);
+   ok('model origins hidden',!JSON.stringify(PACK.cases).toLowerCase().includes('bonsai')&&!JSON.stringify(PACK.cases).toLowerCase().includes('luna'));
+   ok('defaults ungraded',Object.values(row().labels).length===0&&document.getElementById('counter').textContent.startsWith('0 /'));
+   for(const s of document.querySelectorAll('[data-criterion]')){s.value='no';s.dispatchEvent(new Event('change'));}
+   ok('completed count',document.getElementById('counter').textContent.startsWith('1 /'));
+   let flag=document.querySelector('[data-criterion="fact_contradiction"]');flag.value='yes';flag.dispatchEvent(new Event('change'));
+   ok('error requires evidence',document.getElementById('counter').textContent.startsWith('0 /'));
+   document.getElementById('evidence').value=PACK.cases[0].action.message;document.getElementById('evidence').dispatchEvent(new Event('input'));
+   ok('evidence completes item',document.getElementById('counter').textContent.startsWith('1 /'));
+   document.getElementById('next').click();ok('navigation changes text',document.getElementById('message').textContent===PACK.cases[1].action.message);
+   document.getElementById('prev').click();ok('ratings persist between items',document.querySelector('[data-criterion="fact_contradiction"]').value==='yes');
+   document.getElementById('download').click();
+   const imported={dataset_sha256:PACK.dataset_sha256,reviewer:'resume_test',ratings:[row()]};
+   await document.getElementById('upload').onchange({target:{files:[new File([JSON.stringify(imported)],'resume.json')]}});
+   ok('JSON resume restores alias',document.getElementById('reviewer').value==='resume_test');
+   ok('no horizontal overflow',document.documentElement.scrollWidth<=innerWidth);
+   state={reviewer:'reviewer_1',ratings:{}};index=0;persist();render();
+   return {checks,viewport:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth};
+  })()`):discussion?await evaluate(`(()=>{
    const d=document,checks=[];const ok=(name,value)=>{checks.push({name,passed:Boolean(value)});if(!value)throw Error(name);};
    const change=(id,value,type='change')=>{d.getElementById(id).value=String(value);d.getElementById(id).dispatchEvent(new Event(type,{bubbles:true}));};
    ok('exact viewport',window.innerWidth===${width});
@@ -69,6 +113,11 @@ try{
    return {checks,viewport:window.innerWidth,overflow:d.documentElement.scrollWidth>window.innerWidth};
   })()`);
   results.push({layout:label,...result});
+  if(review){
+   let saved;for(let i=0;i<100;i++){try{saved=JSON.parse(await fs.readFile(path.join(qa,label,'argument-ratings.json'),'utf8'));break;}catch{}await sleep(50);}
+   if(!saved||saved.ratings.length!==1||saved.reviewer!=='browser_test')throw Error('Review JSON download did not complete');
+   result.checks.push({name:'actual JSON file downloaded',passed:true});
+  }
   const metrics=await command('Page.getLayoutMetrics');
   const shot=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,
    clip:{x:0,y:0,width,height:Math.ceil(metrics.cssContentSize.height),scale:1}});
